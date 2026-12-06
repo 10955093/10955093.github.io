@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 輔助學習實驗：任務 A 成果報告｜中央極限定理模擬</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">AI 輔助學習實驗：任務 A 成果報告</p>
+      <h1>以 AI 協助模擬中央極限定理（Central Limit Theorem）並產製統計圖表</h1>
+      <p class="meta">學號：115206022 ｜ 系級：公行一 ｜ 姓名：林祈恩</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#charts">查看模擬圖表</a>
+        <a class="btn secondary" href="#data">查看模擬數據</a>
+        <a class="btn secondary" href="#downloads">檔案下載與連結</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="topnav">
+    <div class="container nav-list">
+      <a href="#intro">一、實驗說明與概念</a>
+      <a href="#params">二、母體與參數設定</a>
+      <a href="#charts">三、模擬圖表</a>
+      <a href="#data">四、數據彙整與分析</a>
+      <a href="#reflection">五、心得與反思</a>
+      <a href="#checklist">六、繳交檢核清單</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="intro" class="card">
+      <h2>一、實驗說明與中央極限定理基本概念</h2>
+      <p>
+        這份報告是「AI 輔助學習實驗」的任務 A，主要是利用 AI 模擬中央極限定理。我透過 AI 協助撰寫 Python 程式，進行大量隨機抽樣，並將實驗過程、數據結果、圖表及相關分析整理成這份報告。另外，也將完成的成果放到個人 GitHub Pages 網頁，讓老師可以查看實驗內容及相關結果。
+      </p>
+      <p>
+        中央極限定理（Central Limit Theorem, CLT）是推論統計學中一個很重要的概念。簡單來說，當我們從同一個母體中進行多次獨立的隨機抽樣，隨著每次抽取的樣本數（n）增加，樣本平均數（X̄）的分布會逐漸接近常態分配。也就是說，即使原本的母體分布不是常態分配，樣本平均數的分布仍會隨著樣本數增加而逐漸呈現常態分配的形狀。
+      </p>
+      <p>
+        另外，中央極限定理也說明了樣本平均數的兩個重要性質。第一，經過多次抽樣後，所有樣本平均數的平均值會等於母體平均數 μ。第二，樣本平均數的標準差稱為「標準誤（Standard Error, SE）」，計算方式為 σ / √n，其中 σ 代表母體標準差，n 代表每次抽樣的樣本數。
+      </p>
+      <p>
+        這表示每次抽樣的樣本數越多，標準誤就會越小，樣本平均數也會越集中在母體平均數附近，讓抽樣結果更加穩定。因此，中央極限定理是統計學中進行資料分析與統計推論時非常重要的基礎。
+      </p>
+    </section>
+
+    <section id="params" class="card">
+      <h2>二、圖形選擇－指數分配與圖形的參數設定</h2>
+      <p>
+        我的報告選擇「右偏」的指數分配（Exponential Distribution）作為母體。指數分配不是常態分配，因此適合用來觀察樣本數增加後，樣本平均數的分配如何逐漸接近常態。每一種樣本數都重複抽樣 10,000 次，並計算每次抽樣的樣本平均數。完整模擬參數設定如下表所示：
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>模擬項目</th>
+              <th>設定內容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>母體分配</td>
+              <td>指數分配（右偏分配）</td>
+            </tr>
+            <tr>
+              <td>母體平均數 μ</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td>母體標準差 σ</td>
+              <td>2（指數分配之標準差等於其平均數，即 σ = μ = 2）</td>
+            </tr>
+            <tr>
+              <td>比較的樣本數 n</td>
+              <td>主要比較 1、5、30、100（標準誤趨勢折線圖額外加入 2、10、20、50、200 觀察趨勢）</td>
+            </tr>
+            <tr>
+              <td>每組重複抽樣次數</td>
+              <td>10,000 次（每種樣本數皆產生 10,000 筆樣本平均數）</td>
+            </tr>
+            <tr>
+              <td>模擬工具</td>
+              <td>AI 輔助（透過 Python 程式語言，使用 NumPy 進行隨機抽樣與運算、Pandas 匯出數據、Matplotlib 與 SciPy 繪製圖表）</td>
+            </tr>
+            <tr>
+              <td>亂數種子 (Random Seed)</td>
+              <td>設定 <code>np.random.seed(42)</code>（確保所有模擬數字、CSV 數據與圖表皆可 100% 精確重現）</td>
+            </tr>
+            <tr>
+              <td>產出檔案（供 GitHub 繳交）</td>
+              <td>模擬程式 <code>clt_simulation.py</code>、摘要數據 <code>clt_summary.csv</code>、原始模擬平均數 <code>clt_simulation_data.csv</code>、圖表 <code>clt_histograms.png</code> 與 <code>clt_standard_error.png</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        <strong>模擬流程：</strong>首先設定母體分配及相關參數（μ = 2、σ = 2），並固定亂數種子（seed = 42），接著設定不同的樣本數進行隨機抽樣。每次抽樣後計算一個樣本平均數，並重複進行 10,000 次，最後將得到的樣本平均數繪製成直方圖（見第三節（一））。接著，將理論常態分配曲線 N(μ, σ/√n) 和母體平均數參考線加入圖中，比較模擬結果與理論分布是否接近。另外，也會繪製模擬標準差與理論標準誤隨樣本數變化的折線圖（見第三節（二）），觀察兩者之間的變化情形。
+      </p>
+    </section>
+
+    <section id="charts" class="card">
+      <h2>三、模擬圖表</h2>
+
+      <h3>（一）不同樣本數的樣本平均數分配</h3>
+      <figure class="chart-box">
+        <img src="figures/clt_histograms.png" alt="樣本數 n＝1、5、30、100 時，樣本平均數的分配之直方圖比較" />
+        <figcaption>樣本數 n＝1、5、30、100 時，樣本平均數的分配之直方圖比較</figcaption>
+      </figure>
+      <p>
+        從上面這 4 個直方圖來看，當樣本數 n＝1 的樣本分配仍呈現明顯右偏；當樣本數增加至 5，分配開始呈現較接近鐘形的形狀；當樣本數增加至 30 與 100 時，樣本平均數的分配更加接近常態分配，並且集中在母體平均數 2 附近。
+      </p>
+
+      <h3>（二）樣本數與標準誤的關係</h3>
+      <figure class="chart-box">
+        <img src="figures/clt_standard_error.png" alt="不同樣本數下，模擬標準差與理論標準誤的比較" />
+        <figcaption>不同樣本數下，模擬標準差與理論標準誤的比較</figcaption>
+      </figure>
+      <p>
+        從上圖來觀察，當樣本數增加時，樣本平均數的標準差逐漸下降。模擬結果與理論標準誤 σ／√n 相當接近，就表示樣本數越大，樣本平均數的抽樣結果越穩定，波動程度也越小。
+      </p>
+    </section>
+
+    <section id="data" class="card">
+      <h2>四、模擬數據彙整與量化分析</h2>
+      <p>
+        下表整理了本次模擬的結果。在固定亂數種子（seed = 42）的情況下，針對不同樣本數各進行 10,000 次抽樣，並比較模擬平均數、模擬標準差與理論標準誤（σ / √n）。完整的 9 組數據則另外整理在 <code>clt_summary.csv</code> 檔案中。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>樣本數 (n)</th>
+              <th>模擬平均數</th>
+              <th>與母體 μ 誤差</th>
+              <th>模擬標準差</th>
+              <th>理論標準誤 (σ/√n)</th>
+              <th>標準誤差異</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="core-row">
+              <td>1（核心組）</td>
+              <td>1.955</td>
+              <td>-0.045</td>
+              <td>1.949</td>
+              <td>2.000</td>
+              <td>-0.051</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>2.015</td>
+              <td>+0.015</td>
+              <td>1.432</td>
+              <td>1.414</td>
+              <td>+0.018</td>
+            </tr>
+            <tr class="core-row">
+              <td>5（核心組）</td>
+              <td>1.991</td>
+              <td>-0.009</td>
+              <td>0.881</td>
+              <td>0.894</td>
+              <td>-0.013</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>2.003</td>
+              <td>+0.003</td>
+              <td>0.632</td>
+              <td>0.632</td>
+              <td>0.000</td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>2.003</td>
+              <td>+0.003</td>
+              <td>0.452</td>
+              <td>0.447</td>
+              <td>+0.005</td>
+            </tr>
+            <tr class="core-row">
+              <td>30（核心組）</td>
+              <td>2.001</td>
+              <td>+0.001</td>
+              <td>0.369</td>
+              <td>0.365</td>
+              <td>+0.004</td>
+            </tr>
+            <tr>
+              <td>50</td>
+              <td>2.002</td>
+              <td>+0.002</td>
+              <td>0.283</td>
+              <td>0.283</td>
+              <td>0.000</td>
+            </tr>
+            <tr class="core-row">
+              <td>100（核心組）</td>
+              <td>1.998</td>
+              <td>-0.002</td>
+              <td>0.200</td>
+              <td>0.200</td>
+              <td>0.000</td>
+            </tr>
+            <tr>
+              <td>200</td>
+              <td>2.001</td>
+              <td>+0.001</td>
+              <td>0.142</td>
+              <td>0.141</td>
+              <td>+0.001</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        從模擬結果可以發現，各組的模擬平均數都接近母體平均數 2.000，而且當樣本數 n ≥ 10 時，誤差都小於 0.003。另外，當樣本數從 n = 1 增加到 n = 100 時，模擬標準差也從 1.949 降低到 0.200，約縮小為原本的十分之一。這與中央極限定理中標準誤的計算方式一致，當樣本數增加為原來的 100 倍時，標準誤會縮小為原來的 1/√100，也就是 1/10。這也說明樣本數越多，樣本平均數的分布就越集中，抽樣結果也會更加穩定。
+      </p>
+    </section>
+
+    <section id="reflection" class="card">
+      <h2>五、個人心得與實驗反思</h2>
+      <h3>心得與反思</h3>
+      <p>
+        透過這次 AI 輔助學習實驗，我對中央極限定理（CLT）有了更進一步的了解。以前在課本上學習這個定理時，大多只是記住樣本數增加後，樣本平均數的分布會逐漸接近常態分配，以及標準誤的計算方式為 σ / √n，但對於實際的變化過程並沒有太多概念。
+      </p>
+      <p>
+        這次我透過 AI 協助撰寫 Python 模擬程式，進行 10,000 次重複抽樣，並將結果繪製成直方圖，讓我更清楚看到不同樣本數帶來的變化。原本呈現右偏的指數分配，隨著樣本數增加，樣本平均數的分布也逐漸變得對稱，在 n = 30 和 n = 100 時，已經可以明顯看出接近鐘形的常態分配。透過圖表比較透過這次實際操作和圖表比較，讓我更清楚理解中央極限定理的概念，也能從模擬結果中觀察到樣本數增加所帶來的變化。
+      </p>
+      <p>
+        這次也讓我學習到如何運用 AI 協助撰寫 Python 程式，進行資料模擬、整理實驗結果及繪製圖表，以及將成果整理到 GitHub Pages 網頁上。另外，透過固定亂數種子（seed = 42），並將 Python 程式和實驗數據一起上傳到 GitHub，讓其他人也能查看這次的實驗內容和結果，並且了解整個模擬過程。這讓我了解到，除了完成分析之外，保留程式和數據也很重要，因為這樣才能讓別人重新執行並確認結果。
+      </p>
+      <p>
+        在這次實驗中，我也發現 AI 雖然可以協助撰寫程式和製作圖表，讓整個過程變得很方便，但並不代表所有結果都可以直接照單全收。像是母體分配的選擇、樣本數的設定，以及最後圖表所呈現的結果，都還是需要自己確認和理解。透過這次實作，我也更清楚知道 AI 可以作為學習上的輔助工具，但真正理解內容還是需要自己的思考。
+      </p>
+      <div class="note">
+        <h3>實驗限制與補充說明</h3>
+        <p>
+          這次模擬主要是為了了解中央極限定理，因此使用指數分配作為母體，並假設每次抽樣都是互相獨立的。不過，在公共行政的問卷調查或資料分析時，資料仍然可能會受到極端值等因素影響，因此，不一定在樣本數達到 30 時，樣本平均數的分布就會接近常態分配。所以，在進行實際資料分析時，還是需要考慮資料本身的特性，不能只看樣本數來判斷。
+        </p>
+      </div>
+    </section>
+
+    <section id="checklist" class="card">
+      <h2>六、GitHub 成果頁面與繳交檢核清單（依照助教指引）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>繳交平台 / 項目</th>
+              <th>應包含內容與檔案命名規範（英文小寫、無空白）</th>
+              <th>完成狀態</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GitHub Pages 首頁</td>
+              <td><code>index.html</code> 與 <code>style.css</code>（置於 Repository 根目錄，宣告 UTF-8 編碼）</td>
+              <td>已完成並同步報告</td>
+            </tr>
+            <tr>
+              <td>圖表資料夾 (figures/)</td>
+              <td><code>figures/clt_histograms.png</code> 與 <code>figures/clt_standard_error.png</code>（採相對路徑引用）</td>
+              <td>已生成並嵌入頁面</td>
+            </tr>
+            <tr>
+              <td>模擬程式與數據檔</td>
+              <td><code>clt_simulation.py</code>、<code>clt_summary.csv</code>、<code>clt_simulation_data.csv</code>（設定 seed=42 可重現）</td>
+              <td>已備妥可下載</td>
+            </tr>
+            <tr>
+              <td>AI 完整對話紀錄</td>
+              <td>於 Moodle 上傳完整對話紀錄，並於 GitHub 成果頁面附上公開分享連結</td>
+              <td>請填入分享連結</td>
+            </tr>
+            <tr>
+              <td>無痕視窗上線測試</td>
+              <td>開啟無痕視窗確認頁面可正常載入、無 404 錯誤、圖表與下載連結皆可點擊</td>
+              <td>上傳後執行檢核</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="downloads" class="resource-box">
+        <h3>檔案下載與 AI 對話分享連結</h3>
+        <ul class="link-list">
+          <li><a href="clt_simulation.py" download>下載模擬程式：clt_simulation.py</a></li>
+          <li><a href="clt_summary.csv" download>下載摘要數據：clt_summary.csv</a></li>
+          <li><a href="clt_simulation_data.csv" download>下載原始模擬數據：clt_simulation_data.csv</a></li>
+          <li>
+            AI 完整對話紀錄公開分享連結：
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">
+              [請在此替換為你的 Gemini 公開分享連結]
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>115206022 公行一 林祈恩｜中央極限定理（CLT）AI 輔助學習實驗成果頁面</p>
+    </div>
+  </footer>
+</body>
+</html>
