@@ -9,32 +9,33 @@
 <body>
   <header class="hero">
     <div class="container">
-      <p class="eyebrow">AI 輔助學習實驗：任務 A 與任務 B 成果報告</p>
-      <h1>中央極限定理模擬（任務 A）與民眾 AI 認知態度分析（任務 B）</h1>
+      <p class="eyebrow">AI 輔助學習實驗｜任務 A 與任務 B 分區成果報告</p>
+      <h1>【任務 A】中央極限定理模擬 ＆ 【任務 B】民眾 AI 認知與態度分析</h1>
       <p class="meta">學號：115206022 ｜ 系級：公行一 ｜ 姓名：林祈恩</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#charts">查看任務 A 圖表</a>
-        <a class="btn primary" href="#task-b">查看任務 B 成果</a>
-        <a class="btn secondary" href="#downloads">檔案下載與連結</a>
+        <a class="btn primary" href="#intro">前往【任務 A】報告</a>
+        <a class="btn primary" href="#task-b">前往【任務 B】完整報告</a>
+        <a class="btn secondary" href="#downloads">檔案下載與 AI 連結</a>
       </div>
     </div>
   </header>
 
   <nav class="topnav">
     <div class="container nav-list">
-      <a href="#intro">一、任務 A 說明</a>
-      <a href="#params">二、母體與參數</a>
-      <a href="#charts">三、模擬圖表</a>
-      <a href="#data">四、模擬數據</a>
-      <a href="#reflection">五、任務 A 反思</a>
-      <a href="#task-b">六、任務 B 推論分析</a>
-      <a href="#checklist">七、繳交檢核與下載</a>
+      <a href="#intro">【任務 A】一、實驗說明</a>
+      <a href="#params">【任務 A】二、母體與參數</a>
+      <a href="#charts">【任務 A】三、模擬圖表</a>
+      <a href="#data">【任務 A】四、模擬數據</a>
+      <a href="#reflection">【任務 A】五、心得反思</a>
+      <a href="#task-b">【任務 B】六、完整分析報告</a>
+      <a href="#checklist">七、檢核與下載</a>
     </div>
   </nav>
 
   <main class="container">
     <section id="intro" class="card">
-      <h2>一、實驗說明與中央極限定理基本概念</h2>
+      <p class="eyebrow">任務 A：中央極限定理模擬</p>
+      <h2>【任務 A】一、實驗說明與中央極限定理基本概念</h2>
       <p>
         這份報告是「AI 輔助學習實驗」的任務 A，主要是利用 AI 模擬中央極限定理。我透過 AI 協助撰寫 Python 程式，進行大量隨機抽樣，並將實驗過程、數據結果、圖表及相關分析整理成這份報告。另外，也將完成的成果放到個人 GitHub Pages 網頁，讓老師可以查看實驗內容及相關結果。
       </p>
@@ -50,7 +51,8 @@
     </section>
 
     <section id="params" class="card">
-      <h2>二、圖形選擇－指數分配與圖形的參數設定</h2>
+      <p class="eyebrow">任務 A：中央極限定理模擬</p>
+      <h2>【任務 A】二、圖形選擇－指數分配與圖形的參數設定</h2>
       <p>
         我的報告選擇「右偏」的指數分配（Exponential Distribution）作為母體。指數分配不是常態分配，因此適合用來觀察樣本數增加後，樣本平均數的分配如何逐漸接近常態。每一種樣本數都重複抽樣 10,000 次，並計算每次抽樣的樣本平均數。完整模擬參數設定如下表所示：
       </p>
@@ -92,7 +94,7 @@
               <td>設定 <code>np.random.seed(42)</code>（確保所有模擬數字、CSV 數據與圖表皆可 100% 精確重現）</td>
             </tr>
             <tr>
-              <td>產出檔案（供 GitHub 繳交）</td>
+              <td>產出檔案（任務 A 相關檔案）</td>
               <td>模擬程式 <code>clt_simulation.py</code>、摘要數據 <code>clt_summary.csv</code>、原始模擬平均數 <code>clt_simulation_data.csv</code>、圖表 <code>clt_histograms.png</code> 與 <code>clt_standard_error.png</code></td>
             </tr>
           </tbody>
@@ -104,7 +106,8 @@
     </section>
 
     <section id="charts" class="card">
-      <h2>三、模擬圖表</h2>
+      <p class="eyebrow">任務 A：中央極限定理模擬</p>
+      <h2>【任務 A】三、模擬圖表</h2>
 
       <h3>（一）不同樣本數的樣本平均數分配</h3>
       <figure class="chart-box">
@@ -126,7 +129,8 @@
     </section>
 
     <section id="data" class="card">
-      <h2>四、模擬數據彙整與量化分析</h2>
+      <p class="eyebrow">任務 A：中央極限定理模擬</p>
+      <h2>【任務 A】四、模擬數據彙整與量化分析</h2>
       <p>
         下表整理了本次模擬的結果。在固定亂數種子（seed = 42）的情況下，針對不同樣本數各進行 10,000 次抽樣，並比較模擬平均數、模擬標準差與理論標準誤（σ / √n）。完整的 9 組數據則另外整理在 <code>clt_summary.csv</code> 檔案中。
       </p>
@@ -224,7 +228,8 @@
     </section>
 
     <section id="reflection" class="card">
-      <h2>五、個人心得與實驗反思</h2>
+      <p class="eyebrow">任務 A：中央極限定理模擬</p>
+      <h2>【任務 A】五、個人心得與實驗反思</h2>
       <h3>心得與反思</h3>
       <p>
         透過這次 AI 輔助學習實驗，我對中央極限定理（CLT）有了更進一步的了解。以前在課本上學習這個定理時，大多只是記住樣本數增加後，樣本平均數的分布會逐漸接近常態分配，以及標準誤的計算方式為 σ / √n，但對於實際的變化過程並沒有太多概念。
@@ -247,7 +252,8 @@
     </section>
 
     <section id="task-b" class="card">
-      <h2>六、任務 B 完整成果報告：一般民眾對人工智慧（AI）的認知與態度分析</h2>
+      <p class="eyebrow">任務 B：JASP 與 AI 對照之推論統計分析</p>
+      <h2>【任務 B】六、一般民眾對人工智慧（AI）的認知與態度分析（完整報告）</h2>
       <p class="note">
         <strong>學號：</strong>115206022 ｜ <strong>系級：</strong>公行一 ｜ <strong>姓名：</strong>林祈恩<br />
         <strong>報告主題：</strong>運用 JASP 與 AI 對照之推論統計分析報告<br />
@@ -597,11 +603,11 @@
       <div id="downloads" class="resource-box">
         <h3>檔案下載與 AI 對話分享連結</h3>
         <ul class="link-list">
-          <li><a href="report_b.docx" download>下載任務 B 成果報告：report_b.docx</a></li>
-          <li><a href="analysis_b.py" download>下載任務 B 重算程式：analysis_b.py</a></li>
-          <li><a href="clt_simulation.py" download>下載任務 A 模擬程式：clt_simulation.py</a></li>
-          <li><a href="clt_summary.csv" download>下載任務 A 摘要數據：clt_summary.csv</a></li>
-          <li><a href="clt_simulation_data.csv" download>下載任務 A 原始模擬數據：clt_simulation_data.csv</a></li>
+          <li><a href="report_b.docx" download>【任務 B】下載成果報告：report_b.docx</a></li>
+          <li><a href="analysis_b.py" download>【任務 B】下載重算程式：analysis_b.py</a></li>
+          <li><a href="clt_simulation.py" download>【任務 A】下載模擬程式：clt_simulation.py</a></li>
+          <li><a href="clt_summary.csv" download>【任務 A】下載摘要數據：clt_summary.csv</a></li>
+          <li><a href="clt_simulation_data.csv" download>【任務 A】下載原始模擬數據：clt_simulation_data.csv</a></li>
           <li>
             AI 完整對話紀錄公開分享連結：
             <ul>
@@ -624,9 +630,8 @@
 
   <footer class="footer">
     <div class="container">
-      <p>115206022 公行一 林祈恩｜AI 輔助學習實驗（任務 A &amp; 任務 B）成果頁面</p>
+      <p>115206022 公行一 林祈恩｜AI 輔助學習實驗（【任務 A】中央極限定理 ＆ 【任務 B】AI 認知態度分析）成果頁面</p>
     </div>
   </footer>
 </body>
 </html>
-```[cite: 3, 4]
