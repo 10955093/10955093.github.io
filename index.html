@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 輔助學習實驗：任務 A 成果報告｜中央極限定理模擬</title>
+  <title>AI 輔助學習實驗：任務 A 與任務 B 成果報告</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="hero">
     <div class="container">
-      <p class="eyebrow">AI 輔助學習實驗：任務 A 成果報告</p>
-      <h1>以 AI 協助模擬中央極限定理（Central Limit Theorem）並產製統計圖表</h1>
+      <p class="eyebrow">AI 輔助學習實驗：任務 A 與任務 B 成果報告</p>
+      <h1>中央極限定理模擬（任務 A）與民眾 AI 認知態度分析（任務 B）</h1>
       <p class="meta">學號：115206022 ｜ 系級：公行一 ｜ 姓名：林祈恩</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#charts">查看模擬圖表</a>
-        <a class="btn secondary" href="#data">查看模擬數據</a>
+        <a class="btn primary" href="#charts">查看任務 A 圖表</a>
+        <a class="btn primary" href="#task-b">查看任務 B 成果</a>
         <a class="btn secondary" href="#downloads">檔案下載與連結</a>
       </div>
     </div>
@@ -22,12 +22,13 @@
 
   <nav class="topnav">
     <div class="container nav-list">
-      <a href="#intro">一、實驗說明與概念</a>
-      <a href="#params">二、母體與參數設定</a>
+      <a href="#intro">一、任務 A 說明</a>
+      <a href="#params">二、母體與參數</a>
       <a href="#charts">三、模擬圖表</a>
-      <a href="#data">四、數據彙整與分析</a>
-      <a href="#reflection">五、心得與反思</a>
-      <a href="#checklist">六、繳交檢核清單</a>
+      <a href="#data">四、模擬數據</a>
+      <a href="#reflection">五、任務 A 反思</a>
+      <a href="#task-b">六、任務 B 推論分析</a>
+      <a href="#checklist">七、繳交檢核與下載</a>
     </div>
   </nav>
 
@@ -245,8 +246,47 @@
       </div>
     </section>
 
+    <section id="task-b" class="card">
+      <h2>六、任務 B：一般民眾對 AI 認知與態度之推論統計分析</h2>
+      <p>
+        任務 B 使用範例問卷資料（有效樣本 n = 650，52 個變數），運用《現代統計學》Ch.11、Ch.12 與 Ch.14 推論統計方法，探討性別與 AI 效益認知差異（Welch t 檢定）、性別與政府 AI 管制態度關聯（卡方獨立性檢定），以及 AI 能力認知對 AI 效益認知的相關與簡單線性迴歸，並將 JASP 與 Python 重算結果進行對照。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>核心分析（章節）</th>
+              <th>JASP 操作路徑與設定</th>
+              <th>重算／對照統計結果</th>
+              <th>一致性與差異查核</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. 獨立樣本 t 檢定（Ch.11）</td>
+              <td>T-Tests → Independent Samples T-Test；依變數：效益平均；分組：q0002b；勾選 Welch</td>
+              <td>男(0) 2.977 vs. 女(1) 2.936；Welch t = -1.117，df ≈ 629.7，p = 0.264</td>
+              <td>結果一致（n = 650）。皆以 0=男、1=女編碼並採 Welch 檢定；若未勾選 Welch 而採 Student's t，t 值與 df=648 會略異，但不影響不拒絕 H₀ 結論。</td>
+            </tr>
+            <tr>
+              <td>2. 卡方獨立性檢定（Ch.12）</td>
+              <td>Frequencies → Contingency Tables；列：q0002b；欄：q0046；勾選 χ² 與列百分比</td>
+              <td>χ²(3) = 21.679，p &lt; .001，Cramér's V = 0.183</td>
+              <td>結果一致（n = 650，df = 3）。保留 q0046 原始 1–4 編碼且無遺漏值，各格期望次數最小值 15.48（&gt; 5），符合卡方前提。</td>
+            </tr>
+            <tr>
+              <td>3. 相關與簡單迴歸（Ch.14）</td>
+              <td>Regression → Correlation 與 Linear Regression（Y=效益, X=能力）</td>
+              <td>r = 0.643（p &lt; .001），R² = 0.414，Ŷ = 1.047 + 0.667X</td>
+              <td>結果一致（n = 650）。以能力認知為 X、效益認知為 Y，小數點後三位皆相符（若 X、Y 對調，斜率與截距改變但 r 與 R² 不變）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="checklist" class="card">
-      <h2>六、GitHub 成果頁面與繳交檢核清單（依照助教指引）</h2>
+      <h2>七、GitHub 成果頁面與繳交檢核清單（依照助教指引）</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -263,19 +303,14 @@
               <td>已完成並同步報告</td>
             </tr>
             <tr>
-              <td>圖表資料夾 (figures/)</td>
-              <td><code>figures/clt_histograms.png</code> 與 <code>figures/clt_standard_error.png</code>（採相對路徑引用）</td>
-              <td>已生成並嵌入頁面</td>
-            </tr>
-            <tr>
-              <td>模擬程式與數據檔</td>
-              <td><code>clt_simulation.py</code>、<code>clt_summary.csv</code>、<code>clt_simulation_data.csv</code>（設定 seed=42 可重現）</td>
-              <td>已備妥可下載</td>
+              <td>任務 B 報告與重算程式</td>
+              <td><code>report_b.docx</code> 與 <code>analysis_b.py</code>（不含原始 .jasp 與匯出 CSV）</td>
+              <td>已備妥上傳</td>
             </tr>
             <tr>
               <td>AI 完整對話紀錄</td>
               <td>於 Moodle 上傳完整對話紀錄，並於 GitHub 成果頁面附上公開分享連結</td>
-              <td>請填入分享連結</td>
+              <td>已附上分享連結</td>
             </tr>
             <tr>
               <td>無痕視窗上線測試</td>
@@ -289,13 +324,15 @@
       <div id="downloads" class="resource-box">
         <h3>檔案下載與 AI 對話分享連結</h3>
         <ul class="link-list">
-          <li><a href="clt_simulation.py" download>下載模擬程式：clt_simulation.py</a></li>
-          <li><a href="clt_summary.csv" download>下載摘要數據：clt_summary.csv</a></li>
-          <li><a href="clt_simulation_data.csv" download>下載原始模擬數據：clt_simulation_data.csv</a></li>
+          <li><a href="report_b.docx" download>下載任務 B 成果報告：report_b.docx</a></li>
+          <li><a href="analysis_b.py" download>下載任務 B 重算程式：analysis_b.py</a></li>
+          <li><a href="clt_simulation.py" download>下載任務 A 模擬程式：clt_simulation.py</a></li>
+          <li><a href="clt_summary.csv" download>下載任務 A 摘要數據：clt_summary.csv</a></li>
+          <li><a href="clt_simulation_data.csv" download>下載任務 A 原始模擬數據：clt_simulation_data.csv</a></li>
           <li>
             AI 完整對話紀錄公開分享連結：
             <a href="https://share.gemini.google/AMZTb2vOuona" target="_blank" rel="noopener noreferrer">
-              [https://share.gemini.google/AMZTb2vOuona]
+              https://share.gemini.google/AMZTb2vOuona
             </a>
           </li>
         </ul>
@@ -305,7 +342,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>115206022 公行一 林祈恩｜中央極限定理（CLT）AI 輔助學習實驗成果頁面</p>
+      <p>115206022 公行一 林祈恩｜AI 輔助學習實驗（任務 A &amp; 任務 B）成果頁面</p>
     </div>
   </footer>
 </body>
